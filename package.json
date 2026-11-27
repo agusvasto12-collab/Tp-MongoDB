@@ -1,0 +1,23 @@
+{
+  "name": "mongo-aprende",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini web educativa para aprender MongoDB con 36 preguntas y una consola real",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db": "node scripts/iniciar-db.js",
+    "seed": "mongosh \"mongodb://127.0.0.1:27017/miTienda\" --file datos.js",
+    "test": "node --test",
+    "check": "npm test && npm run links",
+    "smoke": "node scripts/smoke.js",
+    "links": "node scripts/verificar-enlaces.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "json5": "^2.2.3",
+    "mongodb": "^7.9.1"
+  }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esquema — MongoAprende</title>
+  <meta name="description" content="Árbol vivo de la base miTienda: colecciones, campos, documentos de ejemplo y BSON.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a0e13'/%3E%3Cpath d='M12 4c3 2.8 4.3 5.5 4.3 8A4.3 4.3 0 0 1 12 16.3 4.3 4.3 0 0 1 7.7 12c0-2.5 1.3-5.2 4.3-8Z' fill='none' stroke='%2300ed64' stroke-width='1.6'/%3E%3Cpath d='M12 13v7' stroke='%2300ed64' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body data-pagina="esquema">
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Menú principal"></aside>
+
+    <div class="contenido">
+      <header class="topbar">
+        <button id="menu-boton" class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <span class="topbar-seccion">Esquema</span>
+        <div class="topbar-acciones">
+          <a class="btn btn-chico" href="consola.html">Abrir consola</a>
+          <button id="estado-conexion" class="estado-pill" type="button">Conectando…</button>
+        </div>
+      </header>
+
+      <main class="pagina">
+        <div class="encabezado-pagina">
+          <span class="antetitulo">Modelo de datos</span>
+          <h1>El esquema, en vivo</h1>
+          <p class="entradilla">
+            Este árbol se arma leyendo la base real. Vas a ver las colecciones de
+            <code>miTienda</code>, los campos que aparecen en los documentos, un ejemplo y
+            su representación BSON.
+          </p>
+        </div>
+
+        <div class="grilla-4 mb-3">
+          <div class="stat">
+            <div class="stat-valor" id="stat-base">—</div>
+            <div class="stat-etiqueta">Base de datos</div>
+          </div>
+          <div class="stat">
+            <div class="stat-valor verde" id="stat-colecciones">—</div>
+            <div class="stat-etiqueta">Colecciones</div>
+          </div>
+          <div class="stat">
+            <div class="stat-valor" id="stat-documentos">—</div>
+            <div class="stat-etiqueta">Documentos</div>
+          </div>
+          <div class="stat">
+            <div class="stat-valor" id="stat-campos">—</div>
+            <div class="stat-etiqueta">Campos distintos</div>
+          </div>
+        </div>
+
+        <div class="fila-entre mb-2">
+          <p class="texto-3 mb-0">Hacé clic en una colección para inspeccionarla.</p>
+          <div class="grupo-botones">
+            <button id="btn-actualizar" class="btn btn-chico" type="button">Actualizar</button>
+            <a class="btn btn-chico btn-fantasma" href="semillas.html">Ver datos.js</a>
+          </div>
+        </div>
+
+        <div class="esquema-layout">
+          <div class="arbol">
+            <p class="arbol-titulo">Árbol de la base</p>
+            <div class="arbol-raiz" id="arbol-raiz">
+              <span aria-hidden="true">▾</span>
+              <span id="arbol-nombre-base">miTienda</span>
+            </div>
+            <div class="arbol-rama" id="arbol-colecciones"></div>
+            <p class="texto-3 mt-2 mb-0" style="font-size:.76rem">
+              Las bases y colecciones se crean de forma diferida: aparecen cuando
+              contienen al menos un documento.
+            </p>
+          </div>
+
+          <section id="detalle" class="card" aria-live="polite">
+            <div class="estado-vacio">
+              <div class="estado-vacio-icono">◇</div>
+              <p>Cargando el esquema…</p>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/esquema.js"></script>
+</body>
+</html>

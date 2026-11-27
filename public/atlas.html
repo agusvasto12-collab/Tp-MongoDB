@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlas — MongoAprende</title>
+  <meta name="description" content="Guía paso a paso para crear un cluster gratuito MongoDB Atlas M0 y conectar esta app.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230a0e13'/%3E%3Cpath d='M12 4c3 2.8 4.3 5.5 4.3 8A4.3 4.3 0 0 1 12 16.3 4.3 4.3 0 0 1 7.7 12c0-2.5 1.3-5.2 4.3-8Z' fill='none' stroke='%2300ed64' stroke-width='1.6'/%3E%3Cpath d='M12 13v7' stroke='%2300ed64' stroke-width='1.6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body data-pagina="atlas">
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Menú principal"></aside>
+
+    <div class="contenido">
+      <header class="topbar">
+        <button id="menu-boton" class="menu-boton" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <span class="topbar-seccion">Atlas</span>
+        <div class="topbar-acciones">
+          <a class="btn btn-chico" href="consola.html">Abrir consola</a>
+          <button id="estado-conexion" class="estado-pill" type="button">Conectando…</button>
+        </div>
+      </header>
+
+      <main class="pagina">
+        <section class="atlas-hero">
+          <div>
+            <span class="antetitulo">Pregunta 36 · Servidor remoto</span>
+            <h1>MongoDB Atlas, gratis</h1>
+            <p>
+              Atlas es el servicio en la nube de MongoDB. El plan <strong>M0</strong> es gratuito,
+              no requiere tarjeta de crédito y no expira. Alcanza para este TP.
+            </p>
+          </div>
+          <div class="grupo-botones">
+            <a class="btn btn-primario" href="https://cloud.mongodb.com" target="_blank" rel="noopener noreferrer">Crear cuenta</a>
+            <a class="btn" href="https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/" target="_blank" rel="noopener noreferrer">Guía oficial</a>
+          </div>
+        </section>
+
+        <div id="estado-actual" class="estado-actual">
+          <div class="icono" aria-hidden="true">◎</div>
+          <div>
+            <strong>Consultando la conexión actual…</strong>
+            <small>Un momento.</small>
+          </div>
+        </div>
+
+        <div class="grilla-2 mb-3">
+          <section class="card">
+            <div class="card-titulo">
+              <h2>Checklist</h2>
+              <span class="badge badge-verde" id="checklist-progreso">0 de 7</span>
+            </div>
+            <p class="texto-2" style="font-size:.9rem">
+              Marcá cada paso a medida que lo completás. Se guarda en este navegador.
+            </p>
+            <div class="progreso mb-2">
+              <div id="checklist-barra" class="progreso-barra" style="width:0%"></div>
+            </div>
+            <div id="checklist" class="checklist"></div>
+            <button id="btn-reset-checklist" class="btn btn-chico btn-fantasma mt-2" type="button">Reiniciar checklist</button>
+          </section>
+
+          <section class="card">
+            <div class="card-titulo">
+              <h2>Antes de empezar</h2>
+              <span class="badge badge-azul">M0</span>
+            </div>
+            <ul class="lista-pasos">
+              <li><strong>No hace falta tarjeta</strong> para el plan M0.</li>
+              <li><strong>512 MB de almacenamiento</strong> compartido. Más que suficiente para estos datos.</li>
+              <li>El cluster puede <strong>pausarse por inactividad</strong>; se reactiva desde Atlas.</li>
+              <li>La primera conexión puede tardar unos segundos mientras Atlas prepara el cluster.</li>
+              <li>Necesitás una <strong>conexión a internet</strong> estable.</li>
+            </ul>
+            <div class="aviso">
+              <p>
+                La app funciona igual con Atlas que con MongoDB local: cambia únicamente
+                <code>MONGODB_URI</code> en el archivo <code>.env</code>.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <h2>Paso a paso</h2>
+
+        <div class="pasos">
+          <article class="paso">
+            <div class="paso-numero">1</div>
+            <div>
+              <h3>Crear la cuenta</h3>
+              <p>
+                Entrá a <a href="https://cloud.mongodb.com" target="_blank" rel="noopener noreferrer">cloud.mongodb.com</a>
+                y registrate con Google, GitHub o un email y contraseña. Es una cuenta de Atlas,
+                distinta de la cuenta local de MongoDB.
+              </p>
+            </div>
+          </article>
+
+          <article class="paso">
+            <div class="paso-numero">2</div>
+            <div>
+              <h3>Crear un cluster M0</h3>
+              <p>
+                Elegí <strong>Build a Database</strong> → <strong>M0 Free</strong>. Seleccioná un
+                proveedor y una región cercana (por ejemplo, AWS <em>us-east-1</em> o la región
+                de Sudamérica disponible). Ponele un nombre, por ejemplo <code>ClusterTP</code>,
+                y creá el cluster.
+              </p>
+            </div>
+          </article>
+
+          <article class="paso">
+            <div class="paso-numero">3</div>
+            <div>
+              <h3>Crear el usuario de base de datos</h3>
+              <p>
+                En <strong>Database Access</strong> creá un usuario con contraseña. Guardá la
+                contraseña: la vas a necesitar en la cadena de conexión. Si tiene caracteres
+                especiales como <code>@</code>, <code>:</code> o <code>/</code>, hay que
+                codificarlos en la URL (por ejemplo <code>@</code> → <code>%40</code>).
+              </p>
+            </div>
+          </article>
+
+          <article class="paso">
+            <div class="paso-numero">4</div>
+            <div>
+              <h3>Habilitar el acceso desde tu IP</h3>
+              <p>
+                En <strong>Network Access</strong> → <strong>Add IP Address</strong>, agregá tu
+                IP actual. Para una prueba rápida se puede usar <code>0.0.0.0/0</code>, pero
+                deja el cluster accesible desde cualquier lugar: no lo uses en producción.
+              </p>
+            </div>
+          </article>
+
+          <article class="paso">
+            <div class="paso-numero">5</div>
+            <div>
+              <h3>Copiar la cadena de conexión</h3>
+              <p>
+                En el cluster, presioná <strong>Connect</strong> → <strong>Drivers</strong> y
+                copiá la cadena <code>mongodb+srv://…</code>. Agregá el nombre de la base
+                <code>miTienda</code> antes del signo <code>?</code>.
+              </p>
+              <div id="codigo-uri"></div>
+            </div>
+          </article>
+
+          <article class="paso">
+            <div class="paso-numero">6</div>
+            <div>
+              <h3>Configurar la app</h3>
+              <p>
+                Copiá <code>.env.example</code> a <code>.env</code> y reemplazá la URI local por
+                la de Atlas. Después reiniciá el servidor con <code>npm start</code>.
+              </p>
+              <div id="codigo-env"></div>
+            </div>
+          </article>
+
+          <article class="paso">
+            <div class="paso-numero">7</div>
+            <div>
+              <h3>Cargar los datos y verificar</h3>
+              <p>
+                Abrí la app y andá a <a href="semillas.html">Datos</a>. El botón
+                <strong>Recargar datos de ejemplo</strong> usa la conexión del servidor, así que
+                también funciona con Atlas. Verificá el indicador de conexión: debe decir
+                «Atlas (nube)».
+              </p>
+              <div class="grupo-botones">
+                <a class="btn btn-chico" href="semillas.html">Ir a Datos</a>
+                <a class="btn btn-chico btn-fantasma" href="esquema.html">Ver el esquema</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="grilla-2 mt-3">
+          <section class="card">
+            <div class="card-titulo">
+              <h2>Probar desde mongosh</h2>
+              <span class="badge badge-azul">Opcional</span>
+            </div>
+            <p class="texto-2" style="font-size:.9rem">
+              También podés conectarte con mongosh y cargar <code>datos.js</code> directamente
+              en el cluster.
+            </p>
+            <div id="codigo-mongosh"></div>
+            <p class="texto-3 mt-2" style="font-size:.8rem">
+              Reemplazá <code>USUARIO</code>, <code>PASSWORD</code> y el host por los de tu cluster.
+            </p>
+          </section>
+
+          <section class="card">
+            <div class="card-titulo">
+              <h2>Local vs Atlas M0</h2>
+            </div>
+            <div class="tabla-scroll">
+              <table class="tabla">
+                <thead>
+                  <tr><th>Aspecto</th><th>Local</th><th>Atlas M0</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Instalación</td><td>mongod</td><td>Ninguna</td></tr>
+                  <tr><td>Costo</td><td>Tu equipo</td><td>Gratis</td></tr>
+                  <tr><td>Almacenamiento</td><td>Tu disco</td><td>512 MB</td></tr>
+                  <tr><td>Acceso</td><td>127.0.0.1</td><td>Internet + IP permitida</td></tr>
+                  <tr><td>Latencia</td><td>Muy baja</td><td>Depende de la red</td></tr>
+                  <tr><td>Backups</td><td>Manuales</td><td>Limitados en M0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <h2 class="mt-3">Solución de problemas</h2>
+        <div class="acordeon">
+          <div class="acordeon-item">
+            <button class="acordeon-boton" type="button" data-acordeon aria-expanded="false">
+              <span>«IP … is not allowed to access this cluster»</span>
+              <span class="signo">+</span>
+            </button>
+            <div class="acordeon-cuerpo oculto">
+              <p>
+                Tu IP no está en la lista de accesos. En Atlas andá a <strong>Network Access</strong>
+                y agregá tu IP actual. Si tu IP cambia seguido (por ejemplo, con internet móvil),
+                vas a tener que actualizarla.
+              </p>
+            </div>
+          </div>
+
+          <div class="acordeon-item">
+            <button class="acordeon-boton" type="button" data-acordeon aria-expanded="false">
+              <span>«Authentication failed» o «bad auth»</span>
+              <span class="signo">+</span>
+            </button>
+            <div class="acordeon-cuerpo oculto">
+              <p>
+                Revisá el usuario y la contraseña de <strong>Database Access</strong>. Si la
+                contraseña tiene caracteres especiales, codificalos en la URL. También verificá
+                que no haya espacios al copiar la cadena.
+              </p>
+            </div>
+          </div>
+
+          <div class="acordeon-item">
+            <button class="acordeon-boton" type="button" data-acordeon aria-expanded="false">
+              <span>«ENOTFOUND» o «querySrv»</span>
+              <span class="signo">+</span>
+            </button>
+            <div class="acordeon-cuerpo oculto">
+              <p>
+                No se pudo resolver el host. Revisá tu conexión a internet, el DNS y que el
+                cluster no esté pausado. Los clusters M0 se pausan tras un período de
+                inactividad; reactivalo desde Atlas con el botón <strong>Resume</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="acordeon-item">
+            <button class="acordeon-boton" type="button" data-acordeon aria-expanded="false">
+              <span>La conexión tarda o da timeout</span>
+              <span class="signo">+</span>
+            </button>
+            <div class="acordeon-cuerpo oculto">
+              <p>
+                Puede ser el firewall de la red o la región elegida. Probá con otra red, verificá
+                que el puerto 27017 no esté bloqueado y elegí una región más cercana. La primera
+                conexión a un cluster recién creado suele tardar más.
+              </p>
+            </div>
+          </div>
+
+          <div class="acordeon-item">
+            <button class="acordeon-boton" type="button" data-acordeon aria-expanded="false">
+              <span>¿Se pierden los datos si se pausa el cluster?</span>
+              <span class="signo">+</span>
+            </button>
+            <div class="acordeon-cuerpo oculto">
+              <p>
+                No. Pausar un cluster no borra los datos. Al reanudarlo, la base sigue como estaba.
+                El plan M0 tiene un límite de 512 MB y no está pensado para producción.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="aviso aviso-alerta mt-3">
+          <p>
+            <strong>Seguridad:</strong> no subas el archivo <code>.env</code> a un repositorio
+            (ya está en <code>.gitignore</code>). Usá una contraseña fuerte, limitá las IPs
+            permitidas y no expongas esta app a internet sin autenticación: la consola puede
+            borrar bases de datos.
+          </p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/atlas.js"></script>
+</body>
+</html>
