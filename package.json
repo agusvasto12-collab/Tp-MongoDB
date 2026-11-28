@@ -4,11 +4,17 @@
   "private": true,
   "description": "Mini web educativa para aprender MongoDB con 36 preguntas y una consola real",
   "main": "server.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
+    "setup": "node scripts/setup.js",
+    "up": "node scripts/levantar.js",
     "start": "node server.js",
     "dev": "node --watch server.js",
     "db": "node scripts/iniciar-db.js",
-    "seed": "mongosh \"mongodb://127.0.0.1:27017/miTienda\" --file datos.js",
+    "seed": "node scripts/sembrar.js",
+    "seed:mongosh": "mongosh \"mongodb://127.0.0.1:27017/miTienda\" --file datos.js",
     "test": "node --test",
     "check": "npm test && npm run links",
     "smoke": "node scripts/smoke.js",

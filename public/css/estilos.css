@@ -176,6 +176,24 @@ pre code { background: none; border: 0; padding: 0; color: inherit; }
 }
 .sidebar-nota { margin: 0; font-size: 0.8rem; color: var(--texto-3); }
 
+.sidebar-grupo {
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--borde-suave);
+}
+.sidebar-lista {
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.8rem;
+  color: var(--texto-3);
+  line-height: 1.35;
+}
+.sidebar-profesor { color: var(--texto-2); }
+
 .contenido { min-width: 0; display: flex; flex-direction: column; }
 
 .topbar {

@@ -51,7 +51,7 @@ La app está pensada para una demo local con **MongoDB 9.0** y también funciona
 | Node.js | **20.19 o superior** | El driver `mongodb` 7 exige `>=20.19.0`. Probado con Node 26.13.0. |
 | npm | 10 o superior | Viene con Node. |
 | MongoDB Server | 6.0 o superior | Probado con **9.0.8**. Puede ser local o Atlas. |
-| mongosh | Opcional | Solo hace falta para `npm run seed` o para cargar `datos.js` a mano. |
+| mongosh | Opcional | Ya no hace falta para `npm run seed`; solo para `npm run seed:mongosh` o para cargar `datos.js` a mano. |
 
 > En Windows, si `mongod` no está en el `PATH`, definí `MONGOD_BIN` con la ruta completa al ejecutable. Por ejemplo:
 > `C:\Program Files\MongoDB\Server\9.0\bin\mongod.exe`.
@@ -60,60 +60,29 @@ La app está pensada para una demo local con **MongoDB 9.0** y también funciona
 
 ## Puesta en marcha rápida
 
-Abrí **tres terminales** en la carpeta del proyecto.
-
-### 1. Instalar dependencias
+Requisitos: **Node.js 20.19+** y **MongoDB 6.0+** (local, Docker o Atlas).
 
 ```powershell
-npm install
-```
-
-### 2. Crear el archivo de configuración
-
-```powershell
-copy .env.example .env
-```
-
-El contenido por defecto apunta a MongoDB local:
-
-```env
-MONGODB_URI=mongodb://127.0.0.1:27017
-MONGODB_DB=miTienda
-PORT=3000
-HOST=127.0.0.1
-```
-
-### 3. Terminal 1 — levantar MongoDB local
-
-```powershell
-npm run db
-```
-
-Este comando crea la carpeta `data/` y ejecuta `mongod` en `127.0.0.1:27017`. Dejá la terminal abierta.
-
-> Si ya tenés MongoDB corriendo como servicio, podés saltear este paso.
-
-### 4. Terminal 2 — cargar los datos de ejemplo
-
-```powershell
-npm run seed
-```
-
-Alternativa sin `mongosh`: arrancá la app (paso 5), entrá a **Datos** y usá el botón **Recargar datos de ejemplo**.
-
-### 5. Terminal 3 — arrancar la app
-
-```powershell
-npm start
+npm run setup   # instala dependencias, crea .env y verifica MongoDB
+npm run up      # levanta MongoDB, carga datos si hace falta y arranca la web
 ```
 
 Abrí **http://127.0.0.1:3000**.
 
-Para desarrollo con recarga automática del servidor:
+`npm run up` reutiliza un MongoDB que ya esté corriendo y lo apaga al salir solo si lo inició él. Para recargar los datos de ejemplo: `npm run up -- --reseed`.
+
+> ¿No tenés MongoDB? Usá Docker (`docker compose up -d mongo`) o Atlas.
+> La guía completa, paso a paso y con solución de problemas, está en **[arranque.md](arranque.md)**.
+
+### Arranque manual (tres terminales)
 
 ```powershell
-npm run dev
+npm run db      # Terminal 1: MongoDB local en 127.0.0.1:27017
+npm run seed    # Terminal 2: datos de ejemplo (12/6/6)
+npm start       # Terminal 3: web en http://127.0.0.1:3000
 ```
+
+Para desarrollo con recarga automática del servidor: `npm run dev`.
 
 ### Puesta en marcha con Atlas
 
@@ -134,14 +103,17 @@ MONGODB_DB=miTienda
 
 | Comando | Qué hace |
 |---|---|
+| `npm run setup` | Verifica Node, instala dependencias, crea `.env` y detecta MongoDB. |
+| `npm run up` | Levanta MongoDB, carga datos si hace falta y arranca la web. `-- --reseed` recarga los datos. |
 | `npm start` | Inicia el servidor Express en `http://127.0.0.1:3000`. |
 | `npm run dev` | Igual que `start`, pero con `node --watch`. |
 | `npm run db` | Levanta un `mongod` local usando `./data`. |
-| `npm run seed` | Carga `datos.js` en `miTienda` con `mongosh`. |
+| `npm run seed` | Carga `datos.js` en `miTienda` con el driver oficial (sin `mongosh`). |
+| `npm run seed:mongosh` | Alternativa con `mongosh`, si lo tenés instalado. |
 | `npm test` | Pruebas unitarias del parser y del constructor de filtros (18 tests). |
 | `npm run links` | Verifica enlaces y recursos internos del frontend. |
 | `npm run check` | Ejecuta `npm test` y `npm run links`. |
-| `npm run smoke` | 20 pruebas de humo contra la app y MongoDB reales. Requiere `npm run db` y `npm start`. |
+| `npm run smoke` | 20 pruebas de humo contra la app y MongoDB reales. Requiere `npm run up` (o `npm run db` + `npm start`). |
 
 `npm run smoke` recarga las semillas antes y después de ejecutarse, así que deja la base en **12 productos / 6 clientes / 6 pedidos**.
 
@@ -441,7 +413,7 @@ El plan M0 incluye 512 MB, puede pausarse por inactividad y no está pensado par
 | `ECONNREFUSED 127.0.0.1:27017` | MongoDB no está corriendo. | Ejecutá `npm run db` en otra terminal. |
 | `EADDRINUSE` al arrancar | El puerto 3000 está ocupado. | `$env:PORT=3001; npm start` en PowerShell, o `PORT=3001 npm start` en bash. |
 | «No se encontró el ejecutable mongod» | MongoDB no está en el `PATH`. | Instalá MongoDB Community o definí `MONGOD_BIN` con la ruta completa. |
-| `npm run seed` falla | `mongosh` no está instalado. | Usá el botón **Recargar datos de ejemplo** en la página Datos. |
+| `npm run seed` falla | MongoDB no está corriendo. | Levantalo con `npm run up` o `npm run db`. Ya no hace falta `mongosh`. |
 | La app dice «Sin conexión» | URI incorrecta o Atlas pausado. | Revisá `.env`, la IP permitida y reanudá el cluster. |
 | «Authentication failed» / «bad auth» | Usuario o contraseña incorrectos. | Revisá Database Access y codificá caracteres especiales en la URL. |
 | «IP … is not allowed» | IP no habilitada en Atlas. | Agregala en **Network Access**. |
@@ -484,6 +456,8 @@ AppMongoDB/
 ├─ datos.js                  # Semillas duales: Node y mongosh
 ├─ package.json
 ├─ .env.example
+├─ arranque.md               # Guía paso a paso para levantar la app
+├─ docker-compose.yml        # MongoDB opcional para quienes usan Docker
 ├─ README.md
 ├─ Procedimientos.md         # Cómo se construyó la app, paso a paso
 ├─ Preguntas.md              # Enunciado original del TP
@@ -529,7 +503,11 @@ AppMongoDB/
 │     ├─ quiz.js             # 15 preguntas
 │     └─ ejemplos-consola.js # 8 grupos / 31 comandos
 ├─ scripts/
-│  ├─ iniciar-db.js
+│  ├─ setup.js               # npm run setup
+│  ├─ levantar.js            # npm run up
+│  ├─ sembrar.js             # npm run seed (driver, sin mongosh)
+│  ├─ iniciar-db.js          # npm run db
+│  ├─ comun.js               # Detección de mongod y espera de puertos
 │  ├─ smoke.js
 │  └─ verificar-enlaces.js
 └─ tests/

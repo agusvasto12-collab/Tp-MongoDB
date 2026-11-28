@@ -2,7 +2,7 @@
 
 // Punto de entrada del servidor Express.
 
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
 const path = require('node:path');
 const express = require('express');
