@@ -1,0 +1,21 @@
+# MongoDB para MongoAprende (opcional).
+# Sirve para probar la app sin instalar MongoDB en el sistema.
+#
+#   docker compose up -d mongo
+#   npm run setup
+#   npm run up
+#
+# Escucha solo en 127.0.0.1:27017, igual que la instalación local.
+
+services:
+  mongo:
+    image: mongo:8
+    container_name: mongo-aprende
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongo-datos:/data/db
+
+volumes:
+  mongo-datos:

@@ -44,6 +44,20 @@ function crearSidebar() {
       </a>`
   ).join('');
 
+  // Los integrantes se muestran en todas las páginas, en el pie del menú.
+  const bloqueIntegrantes = `
+    <div class="sidebar-grupo">
+      <p class="sidebar-etiqueta">Integrantes</p>
+      <ul class="sidebar-lista">
+        <li>Santino Vignolo</li>
+        <li>Mauricio Sanchez</li>
+        <li>Lola Torres</li>
+        <li>Agustin Vasto</li>
+        <li>Fernando Legal</li>
+      </ul>
+      <p class="sidebar-nota sidebar-profesor">Profesor: Joaquín Delgado</p>
+    </div>`;
+
   sidebar.innerHTML = `
     <a class="marca" href="index.html" aria-label="MongoAprende, ir al inicio">
       <span class="marca-icono" aria-hidden="true">
@@ -60,6 +74,7 @@ function crearSidebar() {
     </nav>
 
     <div class="sidebar-pie">
+      ${bloqueIntegrantes}
       <p class="sidebar-etiqueta">TP Bases de Datos</p>
       <p class="sidebar-nota">36 preguntas · MongoDB + Atlas</p>
     </div>
