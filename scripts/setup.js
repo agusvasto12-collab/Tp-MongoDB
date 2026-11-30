@@ -99,7 +99,7 @@ function main() {
   console.log('      npm run up');
   console.log('');
   console.log('  La web queda en http://127.0.0.1:3000');
-  console.log('  Guía completa: arranque.md');
+  console.log('  Guía completa: Documentos/arranque.md');
   console.log('');
 }
 

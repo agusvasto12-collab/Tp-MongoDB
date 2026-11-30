@@ -37,8 +37,9 @@ app.use(
   })
 );
 
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+// La página principal (Teoría) vive en la raíz del proyecto.
+app.get(['/', '/index', '/index.html'], (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 // 404
