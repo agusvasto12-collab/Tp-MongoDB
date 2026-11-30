@@ -1,7 +1,7 @@
 'use strict';
 
 // Contenido de las 36 preguntas del TP.
-// Se transcribe desde Preguntas.md y se agregan ejemplos prácticos
+// Se transcribe desde Documentos/Preguntas.md y se agregan ejemplos prácticos
 // para los botones "Probar en la consola".
 
 module.exports = [

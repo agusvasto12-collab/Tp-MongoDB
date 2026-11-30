@@ -72,7 +72,7 @@ Abrí **http://127.0.0.1:3000**.
 `npm run up` reutiliza un MongoDB que ya esté corriendo y lo apaga al salir solo si lo inició él. Para recargar los datos de ejemplo: `npm run up -- --reseed`.
 
 > ¿No tenés MongoDB? Usá Docker (`docker compose up -d mongo`) o Atlas.
-> La guía completa, paso a paso y con solución de problemas, está en **[arranque.md](arranque.md)**.
+> La guía completa, paso a paso y con solución de problemas, está en **[arranque.md](Documentos/arranque.md)**.
 
 ### Arranque manual (tres terminales)
 
@@ -123,7 +123,7 @@ MONGODB_DB=miTienda
 
 | Página | Archivo | Para qué sirve |
 |---|---|---|
-| Teoría | `public/index.html` | Las 36 preguntas, búsqueda, filtros y botón «Probar en la consola». |
+| Teoría | `index.html` (raíz) | Las 36 preguntas, búsqueda, filtros y botón «Probar en la consola». |
 | Esquema | `public/esquema.html` | Árbol de la base, campos inferidos, ejemplo y BSON. |
 | Datos | `public/semillas.html` | Código de `datos.js`, conteos y recarga de semillas. |
 | Consola | `public/consola.html` | Terminal interactiva con historial y paleta de ejemplos. |
@@ -456,13 +456,16 @@ AppMongoDB/
 ├─ datos.js                  # Semillas duales: Node y mongosh
 ├─ package.json
 ├─ .env.example
-├─ arranque.md               # Guía paso a paso para levantar la app
 ├─ docker-compose.yml        # MongoDB opcional para quienes usan Docker
+├─ index.html                # Teoría: página principal servida por Express
 ├─ README.md
-├─ Procedimientos.md         # Cómo se construyó la app, paso a paso
-├─ Preguntas.md              # Enunciado original del TP
+├─ Documentos/
+│  ├─ arranque.md            # Guía paso a paso para levantar la app
+│  ├─ Procedimientos.md      # Cómo se construyó la app, paso a paso
+│  ├─ Preguntas.md           # Enunciado original del TP
+│  ├─ Plan_Definitivo.md
+│  └─ Plan_Prompt_App_MongoAprende.md
 ├─ public/
-│  ├─ index.html             # Teoría
 │  ├─ esquema.html
 │  ├─ semillas.html
 │  ├─ consola.html
@@ -532,7 +535,7 @@ AppMongoDB/
 
 ## Créditos y fuentes
 
-- Enunciado del TP: `Preguntas.md`.
+- Enunciado del TP: `Documentos/Preguntas.md`.
 - Documentación oficial de MongoDB: [mongodb.com/docs](https://www.mongodb.com/docs/).
 - Driver de Node.js: [mongodb.com/docs/drivers/node](https://www.mongodb.com/docs/drivers/node/).
 - MongoDB Atlas: [mongodb.com/docs/atlas](https://www.mongodb.com/docs/atlas/).

@@ -7,6 +7,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
+const RAIZ = path.join(__dirname, '..');
+// El index principal vive en la raíz del proyecto y se sirve desde Express.
+const INDEX_RAIZ = path.join(RAIZ, 'index.html');
 
 function recorrer(dir) {
   const salida = [];
@@ -28,6 +31,7 @@ function esExterno(ruta) {
 
 const archivos = recorrer(PUBLIC);
 const htmls = archivos.filter((a) => a.endsWith('.html'));
+if (fs.existsSync(INDEX_RAIZ)) htmls.push(INDEX_RAIZ);
 const js = archivos.filter((a) => a.endsWith('.js'));
 
 const faltantes = [];
@@ -52,9 +56,13 @@ for (const archivo of htmls) {
       ? path.join(PUBLIC, limpia.slice(1))
       : path.resolve(path.dirname(archivo), limpia);
 
-    if (!fs.existsSync(destino)) {
+    // Los enlaces "index.html" apuntan al index de la raíz, no a public/.
+    const destinoFinal =
+      !fs.existsSync(destino) && path.basename(limpia) === 'index.html' ? INDEX_RAIZ : destino;
+
+    if (!fs.existsSync(destinoFinal)) {
       faltantes.push({
-        archivo: path.relative(PUBLIC, archivo),
+        archivo: path.relative(RAIZ, archivo),
         ruta,
       });
     }
@@ -76,7 +84,9 @@ if (fs.existsSync(nav)) {
     revisados += 1;
 
     const destino = path.join(PUBLIC, ruta);
-    if (!fs.existsSync(destino)) {
+    const destinoFinal =
+      !fs.existsSync(destino) && ruta === 'index.html' ? INDEX_RAIZ : destino;
+    if (!fs.existsSync(destinoFinal)) {
       faltantes.push({ archivo: 'js/nav.js', ruta });
     }
   }
